@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Afrolink</string>
+    <string name="title_activity_main">Afrolink</string>
+    <string name="package_name">com.afrolink.app</string>
+    <string name="custom_url_scheme">com.afrolink.app</string>
+</resources>

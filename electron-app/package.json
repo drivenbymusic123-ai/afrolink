@@ -1,0 +1,8 @@
+{
+  "name": "afrolink-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hosted desktop client for Afrolink.",
+  "author": "Afrolink",
+  "main": "main.mjs"
+}

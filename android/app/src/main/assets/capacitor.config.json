@@ -1,0 +1,12 @@
+{
+	"appId": "com.afrolink.app",
+	"appName": "Afrolink",
+	"webDir": "capacitor-web",
+	"server": {
+		"url": "https://afrolink.vercel.app",
+		"cleartext": false,
+		"allowNavigation": [
+			"afrolink.vercel.app"
+		]
+	}
+}
