@@ -1,0 +1,85 @@
+{
+  "name": "afrolink",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lan-chat": "node lan-server/server.mjs",
+    "test:lan": "node --test tests/lan-chat.integration.test.mjs",
+    "lint": "eslint",
+    "capacitor:add:android": "cap add android",
+    "capacitor:sync": "cap sync android",
+    "android:debug": "cap sync android && node scripts/build-android.mjs assembleDebug",
+    "desktop:configure": "node scripts/configure-desktop-url.mjs",
+    "desktop:win": "npm run desktop:configure && electron-builder --win nsis",
+    "desktop:mac": "npm run desktop:configure && electron-builder --mac dmg zip",
+    "desktop:dir": "npm run desktop:configure && electron-builder --dir"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "electron": "^45.8.3",
+    "lucide-react": "^1.98.0",
+    "next": "16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.afrolink.desktop",
+    "productName": "Afrolink",
+    "directories": {
+      "app": "electron-app",
+      "output": "release"
+    },
+    "files": [
+      "main.mjs",
+      "afrolink-config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Afrolink-${version}-Windows-Setup.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "artifactName": "Afrolink-${version}-macOS-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "minimatch": "^11.0.31",
+    "semver": "^7.8.6",
+    "tar": "^8.2.3"
+  }
+}
