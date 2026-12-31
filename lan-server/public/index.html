@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#7026d9">
+  <title>Afrolink Local Chat</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#291d31;background:#faf7fc}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh}.topbar{height:64px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #eee8f2;background:#fff}.mark{display:grid;width:30px;height:30px;place-items:center;border-radius:10px;background:linear-gradient(135deg,#7026d9,#f04f9b);color:white;font-size:21px;font-weight:700}.brand{font-size:19px;font-weight:750;letter-spacing:-.6px}.period{color:#f04f9b}.local-pill{margin-left:auto;padding:7px 10px;border:1px solid #e5d9eb;border-radius:20px;color:#7b42a4;font-size:10px;font-weight:700}.layout{display:grid;min-height:calc(100vh - 64px);grid-template-columns:300px 1fr;max-width:1160px;margin:auto;padding:22px;gap:18px}.panel,.chat{min-height:calc(100vh - 110px);border:1px solid #eee7f1;border-radius:18px;background:#fff;box-shadow:0 8px 25px #35104d08}.panel{padding:20px}.eyebrow{color:#8a6a9b;font-size:9px;font-weight:800;letter-spacing:1.6px}.panel h1{margin:10px 0;font-size:23px;letter-spacing:-.8px}.muted{color:#8b8091;font-size:11px;line-height:1.6}.warning{margin:18px 0;padding:11px;border:1px solid #f2d9e6;border-radius:11px;background:#fff8fb;color:#8e436b;font-size:10px;line-height:1.6}.form{display:grid;gap:10px;margin-top:18px}.label{display:grid;gap:6px;color:#54465d;font-size:10px;font-weight:700}.input{width:100%;height:42px;padding:0 12px;border:1px solid #e8e0ec;border-radius:10px;outline:none;background:#fff;color:#372b40;font:inherit;font-size:12px}.input:focus{border-color:#a758d2;box-shadow:0 0 0 3px #a758d21a}.button{display:inline-flex;min-height:42px;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:0;border-radius:10px;background:linear-gradient(110deg,#7026d9,#ed4b9a);color:#fff;font-size:11px;font-weight:700;cursor:pointer}.button:disabled{opacity:.5;cursor:default}.groups{display:grid;gap:6px;margin-top:23px}.groups h2{margin:0 0 5px;color:#928899;font-size:9px;letter-spacing:1px;text-transform:uppercase}.group-button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#64576c;text-align:left;font-size:11px;cursor:pointer}.group-button:hover,.group-button.active{border-color:#efe3f5;background:#faf5fd;color:#7138a4}.group-count{color:#a399ab;font-size:9px}.create-group{display:flex;gap:7px;margin-top:12px}.create-group .input{min-width:0}.error{min-height:17px;margin:8px 0 0;color:#a33867;font-size:10px;line-height:1.5}.chat{display:flex;flex-direction:column;overflow:hidden}.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border-bottom:1px solid #f1edf3}.chat-title{margin:0;font-size:15px}.online{margin-top:5px;color:#918798;font-size:10px}.messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:19px;background:linear-gradient(#fff,#fdfbfe)}.message{max-width:min(82%,480px);align-self:flex-start;padding:10px 12px;border:1px solid #eee8f1;border-radius:5px 14px 14px 14px;background:#fff;box-shadow:0 3px 10px #281c3008}.message.own{align-self:flex-end;border-color:#e8d8f4;border-radius:14px 5px 14px 14px;background:#faf5fd}.message.system{max-width:100%;align-self:center;border:0;background:none;box-shadow:none;color:#9b8da2;font-size:10px;text-align:center}.message-name{margin-bottom:4px;color:#8847b6;font-size:9px;font-weight:700}.message-body{color:#504557;font-size:12px;line-height:1.55;overflow-wrap:anywhere}.message-time{margin-top:5px;color:#a79eab;font-size:8px;text-align:right}.send-form{display:flex;gap:9px;padding:13px 15px;border-top:1px solid #f1edf3}.send-form .input{flex:1}.send-form .button{min-width:70px}.empty{display:grid;flex:1;place-content:center;justify-items:center;padding:30px;text-align:center}.empty-mark{display:grid;width:54px;height:54px;place-items:center;border-radius:18px;background:linear-gradient(135deg,#7026d9,#f04f9b);color:#fff;font-size:26px}.empty h2{margin:13px 0 5px;font-size:16px}.empty p{max-width:310px;margin:0;color:#8d8293;font-size:11px;line-height:1.65}.copy-link{margin-top:12px;padding:7px 9px;border:1px solid #e8dfed;border-radius:8px;background:white;color:#76419d;font-size:9px;font-weight:700;cursor:pointer}.footer-note{margin-top:18px;color:#a398aa;font-size:9px;line-height:1.55}@media(max-width:700px){.topbar{height:56px;padding:0 14px}.layout{display:flex;min-height:calc(100vh - 56px);flex-direction:column;padding:10px;gap:10px}.panel{min-height:auto;padding:15px}.panel h1{font-size:20px}.warning{margin:12px 0}.form{grid-template-columns:1fr 1fr}.form .button{grid-column:span 2}.groups{margin-top:14px}.groups h2{grid-column:1/-1}.groups-list{display:flex;gap:6px;overflow:auto}.group-button{flex:0 0 auto}.create-group{max-width:420px}.footer-note{margin-top:11px}.chat{min-height:58vh;flex:1}.chat-head{padding:14px}.messages{min-height:260px;padding:13px}.send-form{padding:10px}.local-pill{font-size:9px}}
+    body.dark{color:#f5edf8;background:#17121f}body.dark .topbar,body.dark .panel,body.dark .chat{border-color:#34283d;background:#211a2a}body.dark .muted,body.dark .online,body.dark .footer-note{color:#b9aabe}body.dark .warning{border-color:#513244;background:#2c1d2b;color:#e7bfd2}body.dark .input{border-color:#403247;background:#211a2a;color:#f0e7f3}body.dark .group-button{color:#c7b8ce}body.dark .group-button:hover,body.dark .group-button.active{border-color:#594167;background:#33243d;color:#e7c9f9}body.dark .chat-head,body.dark .send-form{border-color:#392b43}body.dark .messages{background:linear-gradient(#211a2a,#1d1725)}body.dark .message{border-color:#403247;background:#2a2132;box-shadow:none}body.dark .message.own{border-color:#533c63;background:#342541}body.dark .message-body{color:#eee5f2}body.dark .empty h2{color:#f3eaf7}body.dark .empty p{color:#b9aabe}body.dark .copy-link{border-color:#4a3854;background:#2a2132;color:#e2c3f5}body.dark .local-pill{border-color:#503b5d;color:#e0c4f3;background:#2b2033}body.dark .label{color:#d5c8dd}body.dark .group-count{color:#b8aabc}body.dark .message-time{color:#beafc3}
+  </style>
+</head>
+<body>
+  <header class="topbar"><span class="mark">a</span><span class="brand">afrolink<span class="period">.</span></span><button class="local-pill" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button><span class="local-pill">LOCAL WI-FI CHAT</span></header>
+  <main class="layout">
+    <aside class="panel">
+      <span class="eyebrow">AFROLINK WITHOUT THE INTERNET</span>
+      <h1>A room on your network.</h1>
+      <p class="muted">Connect to the same Wi-Fi or hotspot as the host. Enter their room code to join the conversation.</p>
+      <div class="warning">Local-network chat is not end-to-end encrypted. Anyone with the room code and network access may join. Don’t share private or sensitive information here.</div>
+      <form class="form" id="join-form">
+        <label class="label">Your name<input class="input" id="nickname" maxlength="24" minlength="2" autocomplete="nickname" required placeholder="Choose a display name"></label>
+        <label class="label">Host room code<input class="input" id="room-code" maxlength="12" required autocomplete="off" placeholder="From the host"></label>
+        <button class="button" type="submit" id="join-button">Join local room</button>
+      </form>
+      <p class="error" id="error" role="status" aria-live="polite"></p>
+      <section class="groups" id="groups-section" hidden><h2>Groups in this room</h2><div class="groups-list" id="groups-list"></div><form class="create-group" id="create-group-form"><input class="input" id="group-name" maxlength="30" minlength="2" aria-label="New group name" placeholder="New group"><button class="button" type="submit">Create</button></form></section>
+      <p class="footer-note">Messages and groups live in the host’s memory and disappear when they stop the local chat server. This is a separate local room, not your online Afrolink inbox.</p>
+    </aside>
+    <section class="chat" aria-label="Local chat">
+      <header class="chat-head"><div><h2 class="chat-title" id="chat-title">Not connected</h2><div class="online" id="connection-status">Join a local room to start chatting.</div></div><button class="copy-link" id="copy-link" hidden>Copy invite link</button></header>
+      <div class="empty" id="empty"><div class="empty-mark">✳</div><h2>Good conversations travel.</h2><p>Join your host’s local Wi-Fi room. Create a group for your circle and chat without internet access.</p></div>
+      <div class="messages" id="messages" aria-live="polite" hidden></div>
+      <form class="send-form" id="send-form" hidden><input class="input" id="message-input" maxlength="2000" autocomplete="off" aria-label="Write a message" placeholder="Write a message…"><button class="button" type="submit">Send</button></form>
+    </section>
+  </main>
+  <script>
+    const joinForm = document.querySelector("#join-form");
+    const nicknameInput = document.querySelector("#nickname");
+    const codeInput = document.querySelector("#room-code");
+    const joinButton = document.querySelector("#join-button");
+    const errorBox = document.querySelector("#error");
+    const groupsSection = document.querySelector("#groups-section");
+    const groupsList = document.querySelector("#groups-list");
+    const createGroupForm = document.querySelector("#create-group-form");
+    const groupNameInput = document.querySelector("#group-name");
+    const chatTitle = document.querySelector("#chat-title");
+    const status = document.querySelector("#connection-status");
+    const messages = document.querySelector("#messages");
+    const empty = document.querySelector("#empty");
+    const sendForm = document.querySelector("#send-form");
+    const messageInput = document.querySelector("#message-input");
+    const copyLink = document.querySelector("#copy-link");
+    const themeToggle = document.querySelector("#theme-toggle");
+    let socket = null;
+    let ownId = "";
+    let activeGroup = "lobby";
+    let knownGroups = [];
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("code")) codeInput.value = params.get("code").slice(0, 12).toUpperCase();
+    try {
+      if (localStorage.getItem("afrolink-local-theme") === "dark") document.body.classList.add("dark");
+    } catch (error) {
+      console.error("Could not restore the local chat theme preference.", error);
+    }
+    themeToggle.setAttribute("aria-pressed", String(document.body.classList.contains("dark")));
+    themeToggle.textContent = document.body.classList.contains("dark") ? "Light mode" : "Dark mode";
+    themeToggle.addEventListener("click", () => {
+      const enabled = document.body.classList.toggle("dark");
+      try {
+        localStorage.setItem("afrolink-local-theme", enabled ? "dark" : "light");
+      } catch (error) {
+        showError("The theme changed, but this browser could not save the preference.");
+        console.error("Could not save the local chat theme preference.", error);
+      }
+      themeToggle.setAttribute("aria-pressed", String(enabled));
+      themeToggle.textContent = enabled ? "Light mode" : "Dark mode";
+    });
+
+    function showError(message) {
+      errorBox.textContent = message || "";
+    }
+
+    function send(payload) {
+      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(payload));
+    }
+
+    function renderGroups() {
+      groupsList.replaceChildren();
+      for (const group of knownGroups) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `group-button${group.id === activeGroup ? " active" : ""}`;
+        const name = document.createElement("span");
+        name.textContent = group.name;
+        const count = document.createElement("span");
+        count.className = "group-count";
+        count.textContent = String(group.count);
+        button.append(name, count);
+        button.addEventListener("click", () => {
+          if (group.id !== activeGroup) send({ type: "join_group", groupId: group.id });
+        });
+        groupsList.append(button);
+      }
+    }
+
+    function addMessage(message) {
+      const bubble = document.createElement("article");
+      bubble.className = `message${message.userId === ownId ? " own" : ""}${message.system ? " system" : ""}`;
+      if (!message.system) {
+        const author = document.createElement("div");
+        author.className = "message-name";
+        author.textContent = message.nickname;
+        bubble.append(author);
+      }
+      const body = document.createElement("div");
+      body.className = "message-body";
+      body.textContent = message.text;
+      bubble.append(body);
+      if (!message.system) {
+        const time = document.createElement("div");
+        time.className = "message-time";
+        time.textContent = new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        bubble.append(time);
+      }
+      messages.append(bubble);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    joinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      showError("");
+      const nickname = nicknameInput.value.trim();
+      const code = codeInput.value.trim().toUpperCase();
+      if (nickname.length < 2 || !code) {
+        showError("Enter your name and the code shared by the host.");
+        return;
+      }
+      if (socket) socket.close();
+      socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/chat`);
+      status.textContent = "Connecting to the local room…";
+      joinButton.disabled = true;
+      socket.addEventListener("open", () => send({ type: "join", nickname, code }));
+      socket.addEventListener("message", (event) => {
+        let payload;
+        try {
+          payload = JSON.parse(event.data);
+        } catch {
+          showError("The host sent a message that could not be read.");
+          return;
+        }
+        if (payload.type === "error") { showError(payload.message); return; }
+        if (payload.type === "joined") {
+          ownId = payload.userId;
+          knownGroups = payload.groups || [];
+          chatTitle.textContent = "Community room";
+          groupsSection.hidden = false;
+          messages.hidden = false;
+          empty.hidden = true;
+          sendForm.hidden = false;
+          copyLink.hidden = false;
+          status.textContent = "Connected on this local network.";
+          messages.replaceChildren();
+          for (const message of payload.history || []) addMessage(message);
+          renderGroups();
+          showError("");
+          joinForm.querySelectorAll("input,button").forEach((element) => { element.disabled = true; });
+        }
+        if (payload.type === "groups") {
+          knownGroups = payload.groups || [];
+          renderGroups();
+        }
+        if (payload.type === "group_joined") {
+          activeGroup = payload.group.id;
+          chatTitle.textContent = payload.group.name;
+          messages.replaceChildren();
+          for (const message of payload.history || []) addMessage(message);
+          renderGroups();
+        }
+        if (payload.type === "message" && payload.groupId === activeGroup) addMessage(payload.message);
+        if (payload.type === "presence") {
+          const count = payload.users?.length || 0;
+          status.textContent = `Connected · ${count} ${count === 1 ? "person" : "people"} in the community room.`;
+        }
+      });
+      socket.addEventListener("close", (event) => {
+        joinButton.disabled = false;
+        joinForm.querySelectorAll("input,button").forEach((element) => { element.disabled = false; });
+        if (event.code !== 1000 && event.reason) showError(event.reason);
+        status.textContent = "Disconnected from the local host.";
+      });
+      socket.addEventListener("error", () => {
+        joinButton.disabled = false;
+        showError("Could not reach the host. Check the Wi-Fi address, room code and firewall.");
+        status.textContent = "Could not connect.";
+      });
+    });
+
+    createGroupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = groupNameInput.value.trim();
+      if (name) send({ type: "create_group", name });
+      groupNameInput.value = "";
+    });
+
+    sendForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = messageInput.value.trim();
+      if (!message) return;
+      send({ type: "message", groupId: activeGroup, text: message });
+      messageInput.value = "";
+      messageInput.focus();
+    });
+
+    copyLink.addEventListener("click", async () => {
+      const invite = new URL(location.href);
+      invite.searchParams.set("code", codeInput.value.trim().toUpperCase());
+      try {
+        await navigator.clipboard.writeText(invite.toString());
+        copyLink.textContent = "Invite link copied";
+        setTimeout(() => { copyLink.textContent = "Copy invite link"; }, 1800);
+      } catch {
+        showError("Could not copy the invite link. Share this page address and room code instead.");
+      }
+    });
+  </script>
+</body>
+</html>

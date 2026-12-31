@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="afrolink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7026D9"/>
+      <stop offset="1" stop-color="#F04F9B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="122" fill="url(#afrolink)"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/>
+  <path d="M355 206c-16-26-47-42-89-42-72 0-124 48-124 119 0 69 46 116 111 116 35 0 62-14 80-37v30h60V215h-38Zm-84 141c-37 0-64-27-64-65 0-39 27-66 64-66 38 0 64 27 64 66 0 38-26 65-64 65Z" fill="#fff"/>
+</svg>
