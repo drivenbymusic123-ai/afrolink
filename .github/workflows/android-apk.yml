@@ -50,7 +50,10 @@ jobs:
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Build debug APK
-        run: cd android && ./gradlew assembleDebug
+        run: |
+          cd android
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
       - name: Build signed release APK when secrets are configured
         if: steps.signing.outputs.enabled == 'true'
         env:
@@ -58,7 +61,10 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: cd android && ./gradlew assembleRelease
+        run: |
+          cd android
+          chmod +x ./gradlew
+          ./gradlew assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: afrolink-android-apks
