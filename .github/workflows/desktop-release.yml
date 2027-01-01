@@ -35,14 +35,8 @@ jobs:
       - run: npm ci
       - name: Build installer
         env:
-          GH_TOKEN: ${{ github.token }}
           EP_PREVENT_UPDATES: "true"
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            npm run ${{ matrix.script }} -- --publish never
-          else
-            npm run ${{ matrix.script }} -- --publish always
-          fi
+        run: npm run ${{ matrix.script }} -- --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
